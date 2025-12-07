@@ -1,0 +1,162 @@
+ /* Configurações básicas e cores */
+:root {
+    --color-background: #f7f3ed; /* Cor de fundo creme claro */
+    --color-orange: #fc4c02; /* Laranja oficial do Strava (ou similar) */
+    --color-text: #2c3e50; /* Cor do texto escuro */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    font-family: Arial, sans-serif;
+    position: relative; /* Para posicionar os elementos de design */
+    overflow: hidden; /* Evita barras de rolagem desnecessárias */
+}
+
+/* --- Container Principal --- */
+
+.container {
+    text-align: center;
+    z-index: 10; /* Garante que o conteúdo fique acima do design de fundo */
+}
+
+/* --- Username --- */
+
+.username {
+    font-family: 'Handwriting Font', cursive; /* Substitua por uma fonte de escrita manual */
+    font-size: 2em;
+    color: var(--color-text);
+    margin-bottom: 25px;
+    /* Estilo para simular a escrita manual */
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    font-style: italic;
+    /* Fonte de Exemplo (Se quiser uma fonte real, precisa linkar no HTML):
+       font-family: 'Patrick Hand', cursive; */
+}
+
+/* --- Botão Strava --- */
+
+.strava-button {
+    display: inline-block;
+    padding: 15px 50px;
+    background-color: var(--color-orange);
+    color: white;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), /* Sombra inferior */
+                0 -2px 0px rgba(255, 255, 255, 0.4) inset; /* Borda/brilho superior */
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+}
+
+/* Efeito de clique (Animação) */
+.strava-button:active {
+    transform: translateY(2px); /* Move o botão 2px para baixo */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Diminui a sombra para dar a sensação de "afundar" */
+}
+
+/* --- Logo STRAVA™ --- */
+
+.strava-logo {
+    margin-top: 15px;
+}
+
+.strava-logo p {
+    color: var(--color-orange);
+    font-size: 1.5em;
+    font-weight: 900; /* Extra bold */
+    letter-spacing: 1px;
+}
+
+.strava-logo span {
+    font-size: 0.5em; /* Tamanho menor para o TM */
+    vertical-align: top;
+    font-weight: normal;
+}
+
+/* --- Espaço da Imagem --- */
+
+.image-placeholder {
+    width: 150px; /* Tamanho da imagem de perfil */
+    height: 150px;
+    background-color: rgba(0, 0, 0, 0.1); /* Cor de fundo para o placeholder */
+    border-radius: 50%; /* Borda circular */
+    margin: 0 auto 30px;
+    /* Se for usar uma imagem real, substitua o background-color por:
+       background-image: url('caminho/para/sua/imagem.jpg');
+       background-size: cover;
+       background-position: center; */
+}
+
+/* --- Elementos de Design de Fundo --- */
+
+.design-element {
+    position: absolute;
+    background-color: var(--color-orange);
+    opacity: 0.8;
+}
+
+.top-left {
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    transform: rotate(30deg);
+    /* Para a forma orgânica, você pode usar clip-path ou uma imagem SVG/background */
+}
+
+.bottom-right {
+    bottom: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    transform: rotate(150deg);
+}
+
+/* Triângulo no canto inferior esquerdo */
+.bottom-left-triangle {
+    bottom: 50px;
+    left: 50px;
+    width: 0;
+    height: 0;
+    background-color: transparent;
+    /* Cria o triângulo usando bordas */
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 80px solid var(--color-orange);
+    opacity: 1;
+    transform: rotate(-30deg) scale(1.5); /* Ajusta a rotação e tamanho */
+}
+
+/* Estrela/Explosão no canto superior direito */
+.top-right-star {
+    top: 30px;
+    right: 30px;
+    width: 80px;
+    height: 80px;
+    background-color: transparent;
+    opacity: 1;
+    /* Uma forma de criar a estrela é usando um emoji ou SVG, 
+       mas aqui usarei uma forma geométrica simples para o exemplo */
+    /* Para o efeito de estrela/explosão do design, é recomendado usar SVG ou imagem */
+    /* Como alternativa simples, uma forma girada: */
+    background-color: var(--color-orange);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    transform: scale(1.5) rotate(15deg);
+}
